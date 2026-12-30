@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="396pt" height="245pt" viewBox="0 0 396 245" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t">
+<title id="t">Exact checkpointing and gradient PPS replay</title>
+<text x="77" y="9" font-size="9" text-anchor="middle" fill="#000">Exact checkpointing</text>
+<rect x="0.5" y="17" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="17" y="28.4" font-size="8" text-anchor="middle" fill="#000">chunk 1</text>
+<path d="M17 34V42" stroke="#000" stroke-width="0.75" fill="none"/><path d="M17 46l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M17 92V100" stroke="#000" stroke-width="0.75" fill="none"/><path d="M17 104l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="0.5" y="104" width="33" height="17" fill="#E8F0FE" stroke="#000" stroke-width="0.75"/><text x="17" y="115.4" font-size="8" text-anchor="middle" fill="#000">u<tspan font-size="6" dy="1.8">1</tspan></text>
+<rect x="40.5" y="17" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="57" y="28.4" font-size="8" text-anchor="middle" fill="#000">chunk 2</text>
+<path d="M57 34V42" stroke="#000" stroke-width="0.75" fill="none"/><path d="M57 46l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M57 92V100" stroke="#000" stroke-width="0.75" fill="none"/><path d="M57 104l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="40.5" y="104" width="33" height="17" fill="#AECBFA" stroke="#000" stroke-width="0.75"/><text x="57" y="115.4" font-size="8" text-anchor="middle" fill="#000">u<tspan font-size="6" dy="1.8">2</tspan></text>
+<rect x="80.5" y="17" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="97" y="28.4" font-size="8" text-anchor="middle" fill="#000">chunk 3</text>
+<path d="M97 34V42" stroke="#000" stroke-width="0.75" fill="none"/><path d="M97 46l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M97 92V100" stroke="#000" stroke-width="0.75" fill="none"/><path d="M97 104l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="80.5" y="104" width="33" height="17" fill="#E8F0FE" stroke="#000" stroke-width="0.75"/><text x="97" y="115.4" font-size="8" text-anchor="middle" fill="#000">u<tspan font-size="6" dy="1.8">3</tspan></text>
+<rect x="120.5" y="17" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="137" y="28.4" font-size="8" text-anchor="middle" fill="#000">chunk 4</text>
+<path d="M137 34V42" stroke="#000" stroke-width="0.75" fill="none"/><path d="M137 46l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M137 92V100" stroke="#000" stroke-width="0.75" fill="none"/><path d="M137 104l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="120.5" y="104" width="33" height="17" fill="#D2E3FC" stroke="#000" stroke-width="0.75"/><text x="137" y="115.4" font-size="8" text-anchor="middle" fill="#000">u<tspan font-size="6" dy="1.8">4</tspan></text>
+<rect x="0.5" y="46" width="153" height="17" fill="#E8EAED" stroke="#000" stroke-width="0.75"/><text x="77" y="57.4" font-size="8" text-anchor="middle" fill="#000">encoder, no grad</text>
+<path d="M77 63V71" stroke="#000" stroke-width="0.75" fill="none"/><path d="M77 75l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="0.5" y="75" width="153" height="17" fill="#5F6368" stroke="#000" stroke-width="0.75"/><text x="77" y="86.4" font-size="8" text-anchor="middle" fill="#fff">reader, forward and backward</text>
+<path d="M17 121V187" stroke="#000" stroke-width="0.75" fill="none"/><path d="M17 191l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="0.5" y="191" width="33" height="17" fill="#3C4043" stroke="#000" stroke-width="0.75"/><text x="17" y="202.4" font-size="8" text-anchor="middle" fill="#fff">chunk 1</text>
+<path d="M17 208V228" stroke="#000" stroke-width="0.75" fill="none"/><path d="M17 232l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M57 121V187" stroke="#000" stroke-width="0.75" fill="none"/><path d="M57 191l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="40.5" y="191" width="33" height="17" fill="#3C4043" stroke="#000" stroke-width="0.75"/><text x="57" y="202.4" font-size="8" text-anchor="middle" fill="#fff">chunk 2</text>
+<path d="M57 208V228" stroke="#000" stroke-width="0.75" fill="none"/><path d="M57 232l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M97 121V187" stroke="#000" stroke-width="0.75" fill="none"/><path d="M97 191l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="80.5" y="191" width="33" height="17" fill="#3C4043" stroke="#000" stroke-width="0.75"/><text x="97" y="202.4" font-size="8" text-anchor="middle" fill="#fff">chunk 3</text>
+<path d="M97 208V228" stroke="#000" stroke-width="0.75" fill="none"/><path d="M97 232l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M137 121V187" stroke="#000" stroke-width="0.75" fill="none"/><path d="M137 191l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="120.5" y="191" width="33" height="17" fill="#3C4043" stroke="#000" stroke-width="0.75"/><text x="137" y="202.4" font-size="8" text-anchor="middle" fill="#fff">chunk 4</text>
+<path d="M137 208V228" stroke="#000" stroke-width="0.75" fill="none"/><path d="M137 232l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<text x="17" y="241" font-size="8" text-anchor="middle" fill="#000">g<tspan font-size="6" dy="1.8">1</tspan></text>
+<text x="57" y="241" font-size="8" text-anchor="middle" fill="#000">g<tspan font-size="6" dy="1.8">2</tspan></text>
+<text x="97" y="241" font-size="8" text-anchor="middle" fill="#000">g<tspan font-size="6" dy="1.8">3</tspan></text>
+<text x="137" y="241" font-size="8" text-anchor="middle" fill="#000">g<tspan font-size="6" dy="1.8">4</tspan></text>
+<text x="37" y="241" font-size="8" text-anchor="middle" fill="#000">+</text>
+<text x="77" y="241" font-size="8" text-anchor="middle" fill="#000">+</text>
+<text x="117" y="241" font-size="8" text-anchor="middle" fill="#000">+</text>
+<text x="319" y="9" font-size="9" text-anchor="middle" fill="#000">Gradient PPS replay</text>
+<rect x="242.5" y="17" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="259" y="28.4" font-size="8" text-anchor="middle" fill="#000">chunk 1</text>
+<path d="M259 34V42" stroke="#000" stroke-width="0.75" fill="none"/><path d="M259 46l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M259 92V100" stroke="#000" stroke-width="0.75" fill="none"/><path d="M259 104l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="242.5" y="104" width="33" height="17" fill="#E8F0FE" stroke="#000" stroke-width="0.75"/><text x="259" y="115.4" font-size="8" text-anchor="middle" fill="#000">u<tspan font-size="6" dy="1.8">1</tspan></text>
+<rect x="282.5" y="17" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="299" y="28.4" font-size="8" text-anchor="middle" fill="#000">chunk 2</text>
+<path d="M299 34V42" stroke="#000" stroke-width="0.75" fill="none"/><path d="M299 46l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M299 92V100" stroke="#000" stroke-width="0.75" fill="none"/><path d="M299 104l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="282.5" y="104" width="33" height="17" fill="#AECBFA" stroke="#000" stroke-width="0.75"/><text x="299" y="115.4" font-size="8" text-anchor="middle" fill="#000">u<tspan font-size="6" dy="1.8">2</tspan></text>
+<rect x="322.5" y="17" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="339" y="28.4" font-size="8" text-anchor="middle" fill="#000">chunk 3</text>
+<path d="M339 34V42" stroke="#000" stroke-width="0.75" fill="none"/><path d="M339 46l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M339 92V100" stroke="#000" stroke-width="0.75" fill="none"/><path d="M339 104l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="322.5" y="104" width="33" height="17" fill="#E8F0FE" stroke="#000" stroke-width="0.75"/><text x="339" y="115.4" font-size="8" text-anchor="middle" fill="#000">u<tspan font-size="6" dy="1.8">3</tspan></text>
+<rect x="362.5" y="17" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="379" y="28.4" font-size="8" text-anchor="middle" fill="#000">chunk 4</text>
+<path d="M379 34V42" stroke="#000" stroke-width="0.75" fill="none"/><path d="M379 46l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M379 92V100" stroke="#000" stroke-width="0.75" fill="none"/><path d="M379 104l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="362.5" y="104" width="33" height="17" fill="#D2E3FC" stroke="#000" stroke-width="0.75"/><text x="379" y="115.4" font-size="8" text-anchor="middle" fill="#000">u<tspan font-size="6" dy="1.8">4</tspan></text>
+<rect x="242.5" y="46" width="153" height="17" fill="#E8EAED" stroke="#000" stroke-width="0.75"/><text x="319" y="57.4" font-size="8" text-anchor="middle" fill="#000">encoder, no grad</text>
+<path d="M319 63V71" stroke="#000" stroke-width="0.75" fill="none"/><path d="M319 75l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="242.5" y="75" width="153" height="17" fill="#5F6368" stroke="#000" stroke-width="0.75"/><text x="319" y="86.4" font-size="8" text-anchor="middle" fill="#fff">reader, forward and backward</text>
+<path d="M319 121V142" stroke="#000" stroke-width="0.75" fill="none"/><path d="M319 146l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="242.5" y="146" width="19.125" height="17" fill="#E8F0FE" stroke="#000" stroke-width="0.75"/><text x="252.062" y="157.4" font-size="8" text-anchor="middle" fill="#000">0.25</text>
+<rect x="261.625" y="146" width="76.5" height="17" fill="#AECBFA" stroke="#000" stroke-width="0.75"/><text x="299.875" y="157.4" font-size="8" text-anchor="middle" fill="#000">1</text>
+<rect x="338.125" y="146" width="19.125" height="17" fill="#E8F0FE" stroke="#000" stroke-width="0.75"/><text x="347.688" y="157.4" font-size="8" text-anchor="middle" fill="#000">0.25</text>
+<rect x="357.25" y="146" width="38.25" height="17" fill="#D2E3FC" stroke="#000" stroke-width="0.75"/><text x="376.375" y="157.4" font-size="8" text-anchor="middle" fill="#000">0.50</text>
+<path d="M242.5 163v3" stroke="#000" stroke-width="0.75"/>
+<text x="242.5" y="173.5" font-size="8" text-anchor="start" fill="#000">0</text>
+<path d="M319 163v3" stroke="#000" stroke-width="0.75"/>
+<text x="319" y="173.5" font-size="8" text-anchor="middle" fill="#000">1</text>
+<path d="M395.5 163v3" stroke="#000" stroke-width="0.75"/>
+<text x="395.5" y="173.5" font-size="8" text-anchor="end" fill="#000">2</text>
+<path d="M299.875 163V187" stroke="#000" stroke-width="0.75" fill="none"/><path d="M299.875 191l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<path d="M376.375 163V187" stroke="#000" stroke-width="0.75" fill="none"/><path d="M376.375 191l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="242.5" y="191" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="259" y="202.4" font-size="8" text-anchor="middle" fill="#000">chunk 1</text>
+<rect x="282.5" y="191" width="33" height="17" fill="#1A73E8" stroke="#000" stroke-width="0.75"/><text x="299" y="202.4" font-size="8" text-anchor="middle" fill="#fff">chunk 2</text>
+<path d="M299 208V228" stroke="#000" stroke-width="0.75" fill="none"/><path d="M299 232l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<rect x="322.5" y="191" width="33" height="17" fill="#fff" stroke="#000" stroke-width="0.75"/><text x="339" y="202.4" font-size="8" text-anchor="middle" fill="#000">chunk 3</text>
+<rect x="362.5" y="191" width="33" height="17" fill="#1A73E8" stroke="#000" stroke-width="0.75"/><text x="379" y="202.4" font-size="8" text-anchor="middle" fill="#fff">chunk 4</text>
+<path d="M379 208V228" stroke="#000" stroke-width="0.75" fill="none"/><path d="M379 232l-1.9 -5l1.9 0.9l1.9 -0.9z" fill="#000"/>
+<text x="299" y="241" font-size="8" text-anchor="middle" fill="#000">g<tspan font-size="6" dy="1.8">2</tspan></text>
+<text x="379" y="241" font-size="8" text-anchor="middle" fill="#000">2 g<tspan font-size="6" dy="1.8">4</tspan></text>
+<text x="339" y="241" font-size="8" text-anchor="middle" fill="#000">+</text>
+<text x="198" y="28.4" font-size="8" text-anchor="middle" fill="#000">document</text>
+<text x="198" y="115.4" font-size="8" text-anchor="middle" fill="#000">boundary gradients</text>
+<text x="198" y="157.4" font-size="8" text-anchor="middle" fill="#000">PPS ruler and pins</text>
+<text x="198" y="202.4" font-size="8" text-anchor="middle" fill="#000">encoder, with grad</text>
+<text x="198" y="241" font-size="8" text-anchor="middle" fill="#000">encoder gradient</text>
+</svg>
