@@ -200,8 +200,82 @@ def fig6():
     export(fig, 'fig6_qasper_and_neff')
 
 
+def fig7():
+    """Speed vs. peak allocated VRAM Pareto frontier on A100 80 GB (MuSiQue 4x, eff. batch 8)."""
+    legend_items = [
+        ('Full (grad accum)', COLOR['exact'], 'line'),
+        ('Checkpoint, m=64', GREY_500, ('k', None)),
+        ('Grad PPS, 1×16', tone('blue', 300), ('k', 16)),
+        ('Grad PPS, 2×8', COLOR['pps'], ('k', 16)),
+        ('Grad PPS, k=8', COLOR['pps'], ('k', 8)),
+    ]
+    fig, axes = canvas(cols=2, panel_height=1.75, side=0, title='Speed and peak VRAM on A100 80 GB (MuSiQue 4×)',
+                       legend=legend_items, quantity='Peak allocated VRAM (GB)', xlabel='Step time (ms)')
+    a, b = axes[0]
+    fig._style['quantities'][1].set_text('Peak allocated VRAM (GB)')
+
+    for ax, d, tag, xticks, xlim, yticks, ylim in [
+        (a, PARETO_77M, '(a) FLAN-T5-small (77M)', [400, 600, 800, 1000], (340, 1120), [0, 20, 40, 60, 80], (0, 88)),
+        (b, PARETO_248M, '(b) FLAN-T5-base (248M)', [1000, 1500, 2000, 2500, 3000], (1050, 3100), [0, 20, 40, 60], (0, 66)),
+    ]:
+        xs, ys = zip(*d['accum'])
+        ax.plot(xs, ys, color=COLOR['exact'], linewidth=1.4, zorder=3, marker='o', markersize=3.6,
+                markerfacecolor=COLOR['exact'], markeredgecolor=COLOR['exact'])
+        ax.plot(*d['checkpoint'], linestyle='none', zorder=4, **mark(None, GREY_500, 4.4))
+        ax.plot(*d['pps_1x16'], linestyle='none', zorder=4, **mark(16, tone('blue', 300), 4.6))
+        ax.plot(*d['pps_2x8'], linestyle='none', zorder=5, **mark(16, COLOR['pps'], 5.0))
+        if 'pps_k8' in d:
+            ax.plot(*d['pps_k8'], linestyle='none', zorder=5, **mark(8, COLOR['pps'], 4.6))
+        ax.set_xticks(xticks)
+        ax.set_xlim(*xlim)
+        ax.set_ylim(*ylim)
+        y_values(ax, yticks)
+        room(ax)
+        panel_label(ax, tag)
+    export(fig, 'fig7_pareto_frontier')
+
+
+def fig8():
+    """Decisive 7-way Top-K causal ablation (3 paired seeds) paired with norm-ratio trajectory."""
+    fig, axes = canvas(cols=2, panel_height=1.75, side=0, ticks='left',
+                       title='Top-K ablation and gradient norm ratio (MuSiQue 1×, k=4)',
+                       xlabel='(a) Validation F1 (3 seeds)', extra=(-0.02, 0, 0, 0))
+    a, b = axes[0]
+    b.set_xlabel('(b) Training step')
+
+    # Panel (a): horizontal bars + individual seed dots
+    y_pos = list(range(len(TOPK_ABLATION)))
+    bar_colors = [COLOR[m] for _, m, _, _ in TOPK_ABLATION]
+    means = [mean for _, _, mean, _ in TOPK_ABLATION]
+    a.barh(y_pos, means, height=0.62, color=bar_colors, zorder=3)
+    for i, (_, _, _, seeds) in enumerate(TOPK_ABLATION):
+        a.plot(seeds, [i] * len(seeds), linestyle='none', marker='o', markersize=2.6,
+               markerfacecolor='white', markeredgecolor=INK, markeredgewidth=0.8, zorder=5)
+    a.set_yticks(y_pos, [name for name, _, _, _ in TOPK_ABLATION])
+    a.set_ylim(len(TOPK_ABLATION) - 0.5, -0.5)
+    a.set_xticks([0, 10, 20, 30])
+    a.set_xlim(0, 32)
+    a.grid(axis='y', visible=False)
+    a.tick_params(length=0)
+    a.tick_params(axis='y', labelsize=TEXT_PT, labelcolor=INK, pad=4)
+
+    # Panel (b): distractor-to-support gradient norm ratio
+    for m, k, lbl in (('exact', None, 'Full'), ('pps', 4, 'Gradient PPS, k=4'), ('top', 4, 'Biased Top-4')):
+        b.plot(AUTOPSY_STEPS, AUTOPSY[m]['ratio'], color=COLOR[m], zorder=3, label=lbl, **mark(k, COLOR[m], 3.2))
+    b.set_xticks([0, 64, 128, 192, 256])
+    b.set_xlim(0, 256)
+    b.set_ylim(1.0, 2.5)
+    b.set_yticks([1.0, 1.5, 2.0, 2.5])
+    b.set_yticklabels(['1.0', '1.5', '2.0', '2.5'])
+    b.tick_params(axis='y', labelsize=TICK_PT, labelcolor=GREY_700, pad=3, length=0)
+    b.set_ylabel('Distractor / support grad norm', fontsize=TEXT_PT, color=INK, labelpad=4)
+    b.legend(frameon=False, fontsize=TICK_PT, loc='upper right', handlelength=1.4, borderpad=0.2, labelspacing=0.25)
+    room(b)
+    export(fig, 'fig8_topk_ablation')
+
+
 if __name__ == '__main__':
     apply_style()
     style.plt.rcParams.update({'svg.fonttype': 'none', 'svg.hashsalt': 'read-everything'})
-    for draw in (fig2, fig3, fig4, fig5, fig6):
+    for draw in (fig2, fig3, fig4, fig5, fig6, fig7, fig8):
         draw()

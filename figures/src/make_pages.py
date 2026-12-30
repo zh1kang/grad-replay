@@ -52,6 +52,16 @@ FIGURES = [
      'k=8 gets 24.10 and checkpointing gets 24.43. (b) Descriptive participation ratio N_eff / N, where '
      'N_eff = (Σ‖u‖)² / Σ‖u‖². Oolong (57 official 4K questions) spreads boundary gradient norms across nearly every '
      'chunk (0.95), though synthetic controls showed N_eff alone is not a reliable pre-training budget rule.'),
+    ('fig7_pareto_frontier', 'Two scatter and line panels comparing step time against peak allocated VRAM on an A100 80 GB for 77M and 248M models.',
+     'Speed and peak allocated VRAM on an A100 80 GB (MuSiQue 4×, effective batch size 8). Dark grey lines trace '
+     'uncheckpointed full backprop with gradient accumulation (bs=8, 4, 2, 1 on 77M; bs=2, 1 on 248M, where bs=8 and '
+     'bs=4 OOM). Microbatching k=16 replay as 2×8 matches checkpointing peak VRAM (7.58 GB and 19.52 GB) at +1.1% to '
+     '+1.8% step time over 1×16 replay, and runs 1.57× to 1.64× faster than the fastest exact baseline.'),
+    ('fig8_topk_ablation', 'Horizontal bar chart of 7-way Top-K ablation F1 across 3 seeds and line chart of distractor-to-support gradient norm ratio.',
+     'Top-K causal ablation and gradient norm ratio on MuSiQue 1× (k=4). (a) Step-256 validation F1 across 3 paired '
+     'seeds (bars show means; white dots show individual seeds). Norm matching, N/K scaling, 3× encoder LR, and '
+     'unweighted stochastic PPS using the exact same draws all collapse; Horvitz-Thompson 1/π reweighting recovers '
+     '27.05 F1. (b) Distractor-to-support gradient norm ratio over training steps (one run per method).'),
 ]
 
 GALLERY = '''<!doctype html>

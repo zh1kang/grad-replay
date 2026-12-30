@@ -71,3 +71,31 @@ QASPER = [
 
 # blog-post.md, "Exploratory Diagnostic": descriptive N_eff / N.
 NEFF = [('MuSiQue 4×', 0.21), ('MuSiQue 1×', 0.39), ('QASPER', 0.42), ('Oolong 4K', 0.95)]
+
+# 21124755-exact-micro-bench/summary.json: A100 80 GB step time (ms) and peak allocated VRAM (GB), MuSiQue 4x, eff bs=8.
+PARETO_77M = {
+    'accum': [(709.8, 68.92), (719.1, 35.11), (769.8, 18.22), (944.7, 10.00)],  # bs=8, 4, 2, 1
+    'checkpoint': (1056.7, 7.58),
+    'exact_replay': (1005.1, 7.58),
+    'pps_1x16': (445.6, 12.92),
+    'pps_2x8': (453.4, 7.58),
+    'pps_k8': (391.0, 7.58),
+}
+PARETO_248M = {
+    'accum': [(2089.0, 50.23), (2260.5, 27.77)],  # bs=2, 1 (bs=8 and bs=4 OOM)
+    'checkpoint': (2877.7, 19.52),
+    'exact_replay': (2821.4, 19.52),
+    'pps_1x16': (1261.0, 34.45),
+    'pps_2x8': (1274.7, 19.52),
+}
+
+# 21124759-21124761 topk-ablation: MuSiQue 1x, K=4, 3 paired seeds, step 256 validation F1 (mean and per-seed values).
+TOPK_ABLATION = [
+    ('Full (exact)', 'exact', 29.15, [29.16, 29.59, 28.70]),
+    ('Gradient PPS (1/π)', 'pps', 27.05, [24.90, 26.75, 29.50]),
+    ('Top-4, 3× enc LR', 'top', 13.49, [15.09, 13.67, 11.69]),
+    ('Top-4, unit weight', 'top', 11.96, [12.02, 12.28, 11.58]),
+    ('Top-4, norm-matched', 'top', 11.86, [12.29, 12.03, 11.24]),
+    ('PPS, unweighted', 'top', 11.64, [11.04, 12.24, 11.64]),
+    ('Top-4, N/K-scaled', 'top', 11.54, [11.34, 11.81, 11.45]),
+]

@@ -4,8 +4,6 @@ As models process longer contexts, especially in agentic settings, a lot of trai
 
 `grad-replay` preserves the entire forward pass under `torch.no_grad()`, measures the learning signal of each chunk from the decoder boundary gradient `u_i = dL/dh_i`, and selectively backpropagates through only `K` chunks using Horvitz-Thompson systematic PPS sampling without replacement (`1.2 ms/step` vectorized on GPU). We test how aggressively we can cut backward compute before model quality degrades, and how that trade-off behaves across reasoning tasks.
 
-![Exact checkpointing vs. gradient PPS replay](figures/fig1_mechanism.svg)
-
 ## Results
 
 All main comparisons run on independent-chunk FLAN-T5 readers (3 paired seeds, 256 updates, effective batch size 8).
@@ -16,13 +14,19 @@ All main comparisons run on independent-chunk FLAN-T5 readers (3 paired seeds, 2
 | **QASPER Dev Subset** (1,003/1,005 Qs, 280 natural papers, 77M) | `24.43` F1 (`126.8 s`) | **`24.10` F1** (`k=8`, `59.8 s`, **2.12x**) | `20.80` F1 (`-3.63`) | `22.81` F1 (`-1.62`) | `16.98` F1 (`-7.45`) |
 | **FLAN-T5-base (248M)** MuSiQue 4x val (256 Qs) | `43.24` F1 / `33.33%` EM (`853.2 s`) | **`43.14` F1 / `33.33%` EM** (`k=16`, `344.9 s`, **2.46x**) | OOM | `36.54` F1 (`k=8`) | - |
 
+![MuSiQue length scaling with fixed evidence](figures/fig2_length_scaling.svg)
+
 Across 24 MuSiQue documents, boundary gradient norms align with true per-chunk encoder parameter gradients at a mean Spearman rho of `0.93`, compared to `0.62` for cross-attention. On 4x MuSiQue (~89 chunks, effective batch 8), splitting a `k=16` replay into `2x8` microbatches matches activation checkpointing peak VRAM exactly (`7.58 GB` on 77M, `19.52 GB` on 248M) at `+1.1%` to `+1.8%` step time over `1x16` replay.
 
 Even against the fastest uncheckpointed exact gradient-accumulation baseline (`709.8 ms` / `68.9 GB` on 77M; `2,089.0 ms` / `50.2 GB` on 248M, where `bs=8` and `bs=4` OOM), microbatched `grad-replay` is `1.57x` to `1.64x` faster with `2.6x` to `9.1x` less VRAM.
 
+![Speed and peak VRAM Pareto frontier on A100 80 GB](figures/fig7_pareto_frontier.svg)
+
 In a 7-way ablation on MuSiQue 1x (`K=4`, 3 seeds), deterministic `top-4` had `3x` lower single-step gradient MSE (`0.25` vs `0.72`) yet collapsed to `11.96` F1 against `29.15` for full training. Oracle encoder norm matching (`11.86`), `N/K` scaling (`11.54`), `3x` encoder LR (`13.49`), and unweighted stochastic PPS using the exact same chunk draws with weight `1.0` (`11.64`) all collapsed.
 
 Adding Horvitz-Thompson `1/pi_i` reweighting alone brought F1 to `27.05`.
+
+![Top-K causal ablation and gradient norm ratio](figures/fig8_topk_ablation.svg)
 
 ## Usage
 
